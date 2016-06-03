@@ -34,7 +34,17 @@ Our code is comprehensively tested and the tests also demonstrate the behaviour 
 
 # Run
 
-The search
+To install and run the code you need a Python 3 environment and simply run
+
+´python setup.py install´
+
+Furthermore a Dockerfile is provided and the run_docker.sh script helps to run the code in a docker environment.
+All scripts to run the modules and the server are contained in bin/
+
+
+As it takes a very long time to crawl, parse, intermediate, pagerank and index the target website, we provide the service for you to test on the following URL:
+
+´http://136.243.16.223:8910/search?query=hallo´
 
 # Architecture/Pipeline
 
