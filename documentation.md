@@ -76,13 +76,16 @@ The indexer builds the final dictionary using the data from the intermediate: Fo
 
 ### Weights calculation
 
-Each word in the dictionary has a score for every document where it appears. This score is calculated using the logarithmic version of tf-idf, a weight based on the product of term frequency (tf) and inverse document frequency (idf) in their logarithmic form. The tf will give the number of times a word appears in a document and idf would give a higher score for rare words. The formula is (1+ log tf)*(log (N/ df)). 
+Each term in the dictionary has a score for every document in which it appears. That score is calculated using the logarithmic version of tf-idf, a weight, based on the product of term frequency (tf) and inverse document frequency (idf) in their logarithmic form. The tf will give the number of times a word appears in a document and idf would give a higher score for rare words. The formula is (1+ log tf)*(log (N/ df)). 
 
-The quality score is an static score we applied to each document to introduce the concept of authoritative documents, and is based on the numbers of publications in a document, title words and category. The quality is then the normalized mean distribution of postings quantity within a document, scaled if the word is in the document title or category.
+The quality score is a static score we applied to each document to introduce the concept of authoritative documents, and is based on the numbers of publications in a document, title words and category. 
+The quality is then the normalized mean distribution of the number of postings within a document.
+
+Additionally, we multiply the score by a fixed number (around 3) if it appears in the certain fields other than the main content of a document (e.g. title, isbn). 
 
 The page rank of a document A is obtained by Pr(A) = (1-d) + d*[(Pr(A_1) / C(A_1) + ... + Pr(A_n) / C(A_n)] where Pr(A_i) is the page rank and C(A_i) is the number of links in a document A_i which have a link to document A. Each document first have a uniform distributed page rank and is updated by iteration using the previous formula until the final value is set in a page rank score dictionary.
 
-The idea is that each document score will have a "vector" for each word, which we use to give a rank to this document based on the query in the ranker. This document score combine all previous scores. In the ranker we calculate the list of documents to be retrieved using the cosine similarity, where we sum each query term score and normalize all score dividing by the largest document score. The query vector doesn't affect since all terms have the same weight and when we sum them all we obtain the unit vector.
+The idea is that each document score will have a "vector" for each term, which we use to give a rank to this document based on the query in the ranker. This document score combine all previous scores. In the ranker we calculate the list of documents to be retrieved using the cosine similarity, where we sum each query term score and normalize all score dividing by the largest document score. The query vector doesn't affect since all terms have the same weight and when we sum them all we obtain the unit vector.
 
 ## Ranker
 
