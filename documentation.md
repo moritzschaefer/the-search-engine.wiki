@@ -98,4 +98,9 @@ simply calls ranker, paginates results and displays details for each result.
 
 # Issues and Solutions
 
-TODO
+1. Respecting robots.txt: A list of Allowed and disallowed sites from robots.txt and logic in the crawler to decide if can crawl this page.
+2. Hashing for faster dictionary reading in ranker.
+3. Title weighting to improve results based on title match.
+4. Calculations of documents weights in index building phase for faster search queries.
+5. Intermediate files of terms to ease the indexing procedure.
+
