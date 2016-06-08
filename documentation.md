@@ -103,4 +103,5 @@ simply calls ranker, paginates results and displays details for each result.
 3. Title weighting to improve results based on title match.
 4. Calculations of documents weights in index building phase for faster search queries.
 5. Intermediate files of terms to ease the indexing procedure.
+6. Sometimes our desired searched results would be positioned under other results. This happens due to higher quality and page rank scores from this others pages. To attack this issue we increased the weight of documents which a dictionary term is included in the document title, though this effect is not totally fixed for some tests results.
 
