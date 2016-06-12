@@ -98,10 +98,11 @@ simply calls ranker, paginates results and displays details for each result.
 
 # Issues and Solutions
 
-1. Respecting robots.txt: A list of Allowed and disallowed sites from robots.txt and logic in the crawler to decide if can crawl this page.
-2. Hashing for faster dictionary reading in ranker.
-3. Title weighting to improve results based on title match.
-4. Calculations of documents weights in index building phase for faster search queries.
-5. Intermediate files of terms to ease the indexing procedure.
-6. Sometimes a search target document isn't ranked on the top of the results, even though the search query corresponds perfectly to it's title. This happens due to higher quality and page rank scores from other documents. To attack this issue we boosted the weight of documents for terms which appeared in the title, though for some results, the target document is still ranked a bit too low. This is somewhat justified, as higher-ranked documents have a very high quality and pagerank then.
+- Respecting robots.txt: A list of Allowed and disallowed sites from robots.txt and logic in the crawler to decide if can crawl this page.
+- Hashing for faster dictionary reading in ranker.
+- Title weighting to improve results based on title match.
+- Calculations of documents weights in index building phase for faster search queries.
+- Intermediate files of terms to ease the indexing procedure.
+- Sometimes a search target document isn't ranked on the top of the results, even though the search query corresponds perfectly to it's title. This happens due to higher quality and page rank scores from other documents. To attack this issue we boosted the weight of documents for terms which appeared in the title, though for some results, the target document is still ranked a bit too low. This is somewhat justified, as higher-ranked documents have a very high quality and pagerank then.
+- Search queries with very frequent terms like "is", "web" and so on took a long time when being searched for, especially when using them combined (e.g. "is web good the a"). To speed these queries up, we restricted the search for documents for each term to the first 100000 with the highest weights.
 
