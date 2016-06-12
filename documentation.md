@@ -44,7 +44,12 @@ All scripts to run the modules and the server are contained in bin/
 
 As it takes a very long time to crawl, parse, intermediate, pagerank and index the target website, we provide the service for you to test on the following URL:
 
-´http://136.243.16.223:8910/search?query=hallo´
+´http://136.243.16.223:8910´
+
+The service is weakly secured. Login as:
+
+Username: admin
+Password: brianmoritzmiguel
 
 # Architecture/Pipeline
 
@@ -53,7 +58,7 @@ This Crawler/Search-Engine is partitioned in different, independently working, m
 ## Crawler
 
 The crawler module contains the logic to download single webpage as well as traversing though the target website(http://dblp.uni-trier.de/) to hit on every page we care about. To respect the websites crawling policies, and as the crawler got blocked from time to time due to too many subsequent requests, the robots.txt is being parsed and its rules are being enforced. Also a throttle time between to consecutive downloads is ensured. The crawler paginates through all the listing of each category(journals, authors and conferences) and downloads the html for each of these pages to a directory. It is ensured, that the detail pages of the journals and conferences are being found and downloaded.
-As there were many authors and the throttle had be at around one second to prevent the server from blocking us, crawling all the pages took more than two weeks.
+As there were many authors and the throttle had be at around one second to prevent the server from blocking us, crawling all the pages took more than two weeks and saving all the HTML files took more than 50 Gigabyte of storage.
 
 ## Parser
 
@@ -93,6 +98,7 @@ The ranker is, paired with the indexed documents (resulting in the dictionary fi
 
 ## Server
 
+The web frontend simple calls the ranker module, forwards it the search query entered by the user in the web form and presents the returned ranked documents. Furthermore it presents a preview for each of the documents 
 TODO
 simply calls ranker, paginates results and displays details for each result.
 
